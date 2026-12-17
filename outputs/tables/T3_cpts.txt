@@ -1,5 +1,5 @@
 Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026
+CS-370 Artificial Intelligence, Lab Project, Fall 2026
 CPTs estimated by counting 3000 simulator runs (add-one smoothing)
 
 P(Weather = rain | -)

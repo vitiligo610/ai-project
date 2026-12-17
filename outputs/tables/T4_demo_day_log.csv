@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | Day 0, configuration C2: disruptions and the reschedules they trigger
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | Day 0, configuration C2: disruptions and the reschedules they trigger
 #,event / reschedule
 0,   schedule: 47/47 parcels in 12 trips (backtracking+MRV+FC; tried 47; relaxed 0)
 1,slot 4: disruption road_closure target 2

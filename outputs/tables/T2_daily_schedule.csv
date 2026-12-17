@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | Daily schedule found by backtracking + MRV + forward checking
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | Daily schedule found by backtracking + MRV + forward checking
 parcel,cell id,(row, col),class,window (slots),vehicle,slot
 1,108,(3; 24),standard,9-11,1,9
 2,576,(20; 16),standard,5-7,1,5

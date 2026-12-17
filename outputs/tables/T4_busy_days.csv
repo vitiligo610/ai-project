@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | 10 busy days with 139 parcels each (stress-test size), same disruptions
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | 10 busy days with 139 parcels each (stress-test size), same disruptions
 metric (per day, mean ± 95% CI),C0 OEL planner only,C1 + CSP schedule,C2 + risk-aware costs
 on-time rate,0.233 ± 0.091,0.405 ± 0.134,0.460 ± 0.089
 total route cost,26685 ± 2782,27360 ± 3377,25625 ± 3043

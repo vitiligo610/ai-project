@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | CSP, limit 30 s per run, one run each, seed 585 derived from the CMS IDs; min-conflicts 'tried' = value changes
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | CSP, limit 30 s per run, one run each, seed 585 derived from the CMS IDs; min-conflicts 'tried' = value changes
 instance,method,solved,assignments tried,seconds
 daily (47 parcels),backtracking + MRV + forward checking,yes,47,0.01
 daily (47 parcels),backtracking, plain (no MRV, no forward checking),yes,68,0.00

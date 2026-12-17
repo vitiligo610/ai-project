@@ -15,7 +15,7 @@ ROSTER = [
 ]
 MEMBERS = [(name, cms) for name, cms, _ in ROSTER]
 CMS_IDS = [cms for _, cms in MEMBERS]
-COURSE = "CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026"
+COURSE = "CS-370 Artificial Intelligence, Lab Project, Fall 2026"
 
 
 def stamp():

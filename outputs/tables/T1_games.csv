@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | 40 games per configuration, 7x7 window, slip 0.28; win <= 1.1 x no-rival cost, draw <= 1.35
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | 40 games per configuration, 7x7 window, slip 0.28; win <= 1.1 x no-rival cost, draw <= 1.35
 configuration,wins (% [95% Wilson CI]),draws,losses,cost ratio vs no rival (mean ± CI),replans/game after slip,replans/game after rival move,undelivered
 tuned evaluation (depth 4),17 (42% [29, 58]),6 (15% [7, 29]),17 (42% [29, 58]),1.46 ± 0.20,22.3,0.6,2
 hand-set evaluation (depth 4),18 (45% [31, 60]),6 (15% [7, 29]),16 (40% [26, 55]),1.42 ± 0.24,21.6,0.8,3

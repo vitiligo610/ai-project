@@ -1,6 +1,6 @@
 """Task 1 - the rival agent as a 7 x 7 window game (Minimax -> Alpha-Beta), own evaluation function, slip 0.28.
 
-The game engine (delivery/game.py) is the one written for the open-ended lab; here it is used with a *7 x 7 window*
+The game engine (delivery/game.py) is the one written for the lab project; here it is used with a *7 x 7 window*
 (Chebyshev radius 3 around the agent): the game search starts only when the rival is inside the window, otherwise
 the agent follows its A* plan.  The agent replans (A*) after every slip and after every game move.
 Outcome of a game (same slip stream with and without the rival, common random numbers):

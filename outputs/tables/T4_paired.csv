@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | Paired differences over 30 days
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | Paired differences over 30 days
 difference (same day),metric,mean difference ± 95% CI,CI excludes 0
 C1 - C0,on-time rate,-0.043 ± 0.042,yes
 C1 - C0,total route cost,-834 ± 1765,no

@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | Constraints of the scheduling CSP
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | Constraints of the scheduling CSP
 constraint,meaning,scope
 (a) delivery window,slot in [e; e+2],unary; in the domain
 (b) capability,fragile/hazmat only on capable vehicles (vehicle 1),unary; in the domain

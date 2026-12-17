@@ -1,5 +1,5 @@
 # Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)
-# CS-370 Artificial Intelligence, Open Ended Lab, Fall 2026 | Weight search on tuning seeds 100..108 (disjoint from the evaluation games)
+# CS-370 Artificial Intelligence, Lab Project, Fall 2026 | Weight search on tuning seeds 100..108 (disjoint from the evaluation games)
 step,change tried,mean cost ratio (lower is better),weights
 0,start,1.599,{"lead": 0.5, "mobility": 1.0, "front": 4.0, "lane": 3.0, "trail": 6.0}
 1,lead=0.0,1.787,{"lead": 0.0, "mobility": 1.0, "front": 4.0, "lane": 3.0, "trail": 6.0}
