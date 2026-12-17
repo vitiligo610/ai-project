@@ -1,0 +1,2027 @@
+{
+ "stamp": "Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)",
+ "instance": {
+  "fleet_size": 3,
+  "vehicle_capacity": 7,
+  "vehicle_capabilities": [
+   [
+    "standard"
+   ],
+   [
+    "standard",
+    "fragile",
+    "hazmat"
+   ],
+   [
+    "standard"
+   ]
+  ],
+  "special_parcel_classes": [
+   "fragile",
+   "hazmat"
+  ],
+  "parcels_per_day": 47,
+  "stress_test_parcels": 139,
+  "horizon_slots": 12,
+  "time_window_width_slots": 3,
+  "charging_bays": 2,
+  "bn_extra_causes": [
+   "sensor_outage",
+   "roadworks"
+  ],
+  "risk_lambda": 0.6,
+  "disruptions": [
+   {
+    "slot": 4,
+    "type": "road_closure",
+    "target": 2
+   },
+   {
+    "slot": 5,
+    "type": "vehicle_breakdown",
+    "target": 1
+   },
+   {
+    "slot": 10,
+    "type": "rival_swarm",
+    "target": 2
+   }
+  ]
+ },
+ "overrides": [],
+ "quick": false,
+ "T2": {
+  "main": {
+   "daily (47 parcels)": {
+    "backtracking + MRV + forward checking": {
+     "solved": true,
+     "tried": 47,
+     "seconds": 0.00724277599999823,
+     "extra": {
+      "tried": 47,
+      "backtracks": 0,
+      "nodes": 47,
+      "fc_prunes": 49,
+      "reason": ""
+     }
+    },
+    "backtracking, plain (no MRV, no forward checking)": {
+     "solved": true,
+     "tried": 68,
+     "seconds": 0.0005794049999963136,
+     "extra": {
+      "tried": 68,
+      "backtracks": 0,
+      "nodes": 47,
+      "fc_prunes": 0,
+      "reason": ""
+     }
+    },
+    "min-conflicts": {
+     "solved": true,
+     "tried": 21,
+     "seconds": 0.002396293999993304,
+     "extra": {
+      "steps": 21,
+      "final_cost": 0.0,
+      "best_cost": 0.0,
+      "restarts": 0,
+      "reason": ""
+     }
+    }
+   },
+   "stress (139 parcels)": {
+    "backtracking + MRV + forward checking": {
+     "solved": true,
+     "tried": 139,
+     "seconds": 0.021408963999988373,
+     "extra": {
+      "tried": 139,
+      "backtracks": 0,
+      "nodes": 139,
+      "fc_prunes": 494,
+      "reason": ""
+     }
+    },
+    "backtracking, plain (no MRV, no forward checking)": {
+     "solved": false,
+     "tried": 2000001,
+     "seconds": 1.6170977740000012,
+     "extra": {
+      "tried": 2000001,
+      "backtracks": 223489,
+      "nodes": 223605,
+      "fc_prunes": 0,
+      "reason": "limit reached"
+     }
+    },
+    "min-conflicts": {
+     "solved": true,
+     "tried": 1810,
+     "seconds": 0.37468115799998714,
+     "extra": {
+      "steps": 1810,
+      "final_cost": 0.0,
+      "best_cost": 0.0,
+      "restarts": 0,
+      "reason": ""
+     }
+    }
+   }
+  },
+  "robust": {
+   "daily (47 parcels)|bt": {
+    "solved": 12,
+    "n": 12,
+    "median_tried": 47.0,
+    "median_s": 0.0034527239999988524
+   },
+   "daily (47 parcels)|mc": {
+    "solved": 12,
+    "n": 12,
+    "median_tried": 23.0,
+    "median_s": 0.002561493499996459
+   },
+   "stress (139 parcels)|bt": {
+    "solved": 12,
+    "n": 12,
+    "median_tried": 139.0,
+    "median_s": 0.02045811600000036
+   },
+   "stress (139 parcels)|mc": {
+    "solved": 12,
+    "n": 12,
+    "median_tried": 2546.0,
+    "median_s": 0.4281317935000146
+   }
+  },
+  "violations_daily_solution": {
+   "a_window": 0,
+   "b_capability": 0,
+   "c_capacity": 0,
+   "d_travel": 0,
+   "e_bays": 0,
+   "f_hazmat_rush": 0
+  },
+  "seed": 585,
+  "planted_attempts": {
+   "daily (47 parcels)": 1,
+   "stress (139 parcels)": 1
+  },
+  "slot_len": 220.0
+ },
+ "T3": {
+  "n_runs": 3000,
+  "p_delay": 0.321,
+  "queries": {
+   "Q1  P(Delay=delayed)": {
+    "exact": 0.32145127357795217,
+    "1000": {
+     "estimate": 0.352,
+     "accepted": 1000,
+     "abs_error": 0.03054872642204781,
+     "mean_abs_err": 0.012535847170645743,
+     "ci": 0.0019741944643672012,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.32364,
+     "accepted": 100000,
+     "abs_error": 0.0021887264220478153,
+     "mean_abs_err": 0.0010807452844095677,
+     "ci": 0.0003576704990214453,
+     "reps": 20
+    }
+   },
+   "Q2  P(Delay=delayed | RushHour=peak, Weather=rain)": {
+    "exact": 0.6430167133678464,
+    "1000": {
+     "estimate": 0.6219512195121951,
+     "accepted": 164,
+     "abs_error": 0.021065493855651263,
+     "mean_abs_err": 0.02910223454326393,
+     "ci": 0.004367969538513769,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.6383207028368318,
+     "accepted": 14911,
+     "abs_error": 0.004696010531014538,
+     "mean_abs_err": 0.0026205199910502184,
+     "ci": 0.0010594196188194647,
+     "reps": 20
+    }
+   },
+   "Q3  P(SensorOutage=outage | Delay=delayed)": {
+    "exact": 0.12227039259945968,
+    "1000": {
+     "estimate": 0.12753623188405797,
+     "accepted": 345,
+     "abs_error": 0.005265839284598284,
+     "mean_abs_err": 0.01533580053588282,
+     "ci": 0.002480315696524681,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.12339195823752408,
+     "accepted": 32182,
+     "abs_error": 0.001121565638064398,
+     "mean_abs_err": 0.0008004356477357463,
+     "ci": 0.0003431717656971699,
+     "reps": 20
+    }
+   },
+   "Q4  P(SensorOutage=outage | Delay=delayed, Weather=rain)": {
+    "exact": 0.10734140744776573,
+    "1000": {
+     "estimate": 0.1,
+     "accepted": 180,
+     "abs_error": 0.0073414074477657215,
+     "mean_abs_err": 0.016935229345518048,
+     "ci": 0.0023955993886152975,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.10563926434744073,
+     "accepted": 18052,
+     "abs_error": 0.0017021431003250015,
+     "mean_abs_err": 0.0014453606553633835,
+     "ci": 0.0006166575180141814,
+     "reps": 20
+    }
+   },
+   "Q5  P(RushHour=peak | Congestion=high)": {
+    "exact": 0.7558258682742767,
+    "1000": {
+     "estimate": 0.7827225130890052,
+     "accepted": 382,
+     "abs_error": 0.026896644814728532,
+     "mean_abs_err": 0.019152871672805646,
+     "ci": 0.002822101968662419,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.7570130698119222,
+     "accepted": 37644,
+     "abs_error": 0.0011872015376455103,
+     "mean_abs_err": 0.0023685520160870942,
+     "ci": 0.0008099404125298959,
+     "reps": 20
+    }
+   },
+   "Q6  P(RushHour=peak | Congestion=high, Roadworks=active)": {
+    "exact": 0.6914283523002447,
+    "1000": {
+     "estimate": 0.6790123456790124,
+     "accepted": 81,
+     "abs_error": 0.012416006621232323,
+     "mean_abs_err": 0.040862559586638314,
+     "ci": 0.005114817541139802,
+     "reps": 100
+    },
+    "100000": {
+     "estimate": 0.6895220796912249,
+     "accepted": 8809,
+     "abs_error": 0.0019062726090197657,
+     "mean_abs_err": 0.004715683535258447,
+     "ci": 0.0012822668015122457,
+     "reps": 20
+    }
+   }
+  },
+  "explaining_away": [
+   [
+    "Q3 vs Q4: sensor outage given a delay, then also told that it rains",
+    0.12227039259945968,
+    0.10734140744776573
+   ],
+   [
+    "Q5 vs Q6: rush hour given high congestion, then also told that there are roadworks",
+    0.7558258682742767,
+    0.6914283523002447
+   ]
+  ],
+  "route_example": {
+   "goal": 458,
+   "goal_rc": [
+    16,
+    10
+   ],
+   "base_cost_plain_route": 91.5,
+   "base_cost_risk_route": 92.0,
+   "risk_cost_plain_route": 126.12044281500953,
+   "risk_cost_risk_route": 123.2213870737723,
+   "gain": 2.8990557412372198,
+   "cells_plain": [
+    271,
+    299,
+    327,
+    355,
+    383,
+    382,
+    410,
+    438,
+    466,
+    465,
+    464,
+    492,
+    520,
+    519,
+    518,
+    490,
+    462,
+    461,
+    460,
+    459,
+    458
+   ],
+   "cells_risk": [
+    271,
+    243,
+    242,
+    241,
+    213,
+    212,
+    211,
+    239,
+    267,
+    266,
+    265,
+    264,
+    292,
+    320,
+    348,
+    376,
+    404,
+    432,
+    460,
+    459,
+    458
+   ],
+   "share_in_roadworks_plain": 0.45,
+   "share_in_roadworks_risk": 0.0,
+   "p_delay_in_roadworks": 0.7714156584619664,
+   "p_delay_elsewhere": 0.6121840602700453,
+   "scenario": "rain, rush hour (slot 2), roadworks in corridor 1 (east, where the depot is), sensors ok",
+   "found": true
+  },
+  "risk_table": {
+   "(0, 0, 0, 0)": 0.15219995031009315,
+   "(0, 0, 0, 1)": 0.24628984769728474,
+   "(0, 0, 1, 0)": 0.24826645827424826,
+   "(0, 0, 1, 1)": 0.31245576786978063,
+   "(0, 1, 0, 0)": 0.19758090559904207,
+   "(0, 1, 0, 1)": 0.2668219794942409,
+   "(0, 1, 1, 0)": 0.32552892597164873,
+   "(0, 1, 1, 1)": 0.4046679815910585,
+   "(1, 0, 0, 0)": 0.53879555568548,
+   "(1, 0, 0, 1)": 0.5746928746928747,
+   "(1, 0, 1, 0)": 0.6695669934640524,
+   "(1, 0, 1, 1)": 0.4549107142857143,
+   "(1, 1, 0, 0)": 0.6121840602700453,
+   "(1, 1, 0, 1)": 0.6579639368895568,
+   "(1, 1, 1, 0)": 0.7714156584619664,
+   "(1, 1, 1, 1)": 0.8119300911854104
+  },
+  "reps": 100
+ },
+ "T1": {
+  "stamp": "Muhammad Mohid Mughal (486681) | Ahmed Javed (466570) | Sabahat Ul Hasan (462050) | Danyal Munib (461284)",
+  "quick": false,
+  "tuning": {
+   "tuned": {
+    "lead": 0.5,
+    "mobility": 3.0,
+    "front": 4.0,
+    "lane": 3.0,
+    "trail": 14.0,
+    "aware": 1.0
+   },
+   "start_score": 1.5989185543239346,
+   "best_score": 1.5364003431522433,
+   "n_candidates": 11,
+   "tune_seeds": [
+    100,
+    108
+   ]
+  },
+  "games": {
+   "tuned evaluation (depth 4)": {
+    "n": 40,
+    "win": {
+     "count": 17,
+     "p": 0.425,
+     "lo": 0.28509392559950375,
+     "hi": 0.5780493145800892
+    },
+    "draw": {
+     "count": 6,
+     "p": 0.15,
+     "lo": 0.07061187717320358,
+     "hi": 0.2907232436648971
+    },
+    "loss": {
+     "count": 17,
+     "p": 0.425,
+     "lo": 0.28509392559950375,
+     "hi": 0.5780493145800892
+    },
+    "rho": [
+     1.461343028156869,
+     0.19557692293422904,
+     38
+    ],
+    "undelivered": 2,
+    "slips": [
+     33.075,
+     5.917257436568276,
+     40
+    ],
+    "replans_slip": [
+     22.3,
+     3.302405179793663,
+     40
+    ],
+    "replans_rival": [
+     0.6,
+     0.33030404409671427,
+     40
+    ],
+    "game_moves": [
+     47.4,
+     13.688088735240424,
+     40
+    ],
+    "turns": [
+     121.225,
+     19.9995683356327,
+     40
+    ]
+   },
+   "hand-set evaluation (depth 4)": {
+    "n": 40,
+    "win": {
+     "count": 18,
+     "p": 0.45,
+     "lo": 0.3070530781090492,
+     "hi": 0.6017090820106794
+    },
+    "draw": {
+     "count": 6,
+     "p": 0.15,
+     "lo": 0.07061187717320358,
+     "hi": 0.2907232436648971
+    },
+    "loss": {
+     "count": 16,
+     "p": 0.4,
+     "lo": 0.2634832568429192,
+     "hi": 0.5540410633965381
+    },
+    "rho": [
+     1.4176012585351578,
+     0.24015640109614467,
+     37
+    ],
+    "undelivered": 3,
+    "slips": [
+     34.75,
+     6.117037829840569,
+     40
+    ],
+    "replans_slip": [
+     21.6,
+     2.9229144472135213,
+     40
+    ],
+    "replans_rival": [
+     0.775,
+     0.5815941024559145,
+     40
+    ],
+    "game_moves": [
+     57.125,
+     21.10213112261857,
+     40
+    ],
+    "turns": [
+     123.75,
+     21.800782701757733,
+     40
+    ]
+   },
+   "textbook evaluation (progress only)": {
+    "n": 40,
+    "win": {
+     "count": 17,
+     "p": 0.425,
+     "lo": 0.28509392559950375,
+     "hi": 0.5780493145800892
+    },
+    "draw": {
+     "count": 7,
+     "p": 0.175,
+     "lo": 0.0874541374603592,
+     "hi": 0.31949990331787714
+    },
+    "loss": {
+     "count": 16,
+     "p": 0.4,
+     "lo": 0.2634832568429192,
+     "hi": 0.5540410633965381
+    },
+    "rho": [
+     1.3324937501405658,
+     0.18896801902466284,
+     32
+    ],
+    "undelivered": 8,
+    "slips": [
+     32.75,
+     6.428110307746855,
+     40
+    ],
+    "replans_slip": [
+     17.9,
+     2.433272365657748,
+     40
+    ],
+    "replans_rival": [
+     0.45,
+     0.3152730372925942,
+     40
+    ],
+    "game_moves": [
+     73.15,
+     28.173061878070403,
+     40
+    ],
+    "turns": [
+     140.575,
+     27.65105231212695,
+     40
+    ]
+   },
+   "tuned, depth 2": {
+    "n": 40,
+    "win": {
+     "count": 13,
+     "p": 0.325,
+     "lo": 0.200845022317827,
+     "hi": 0.47982253810122333
+    },
+    "draw": {
+     "count": 5,
+     "p": 0.125,
+     "lo": 0.05459500250945401,
+     "hi": 0.261121198388511
+    },
+    "loss": {
+     "count": 22,
+     "p": 0.55,
+     "lo": 0.39829091798932054,
+     "hi": 0.6929469218909508
+    },
+    "rho": [
+     1.5092103317769097,
+     0.2447819283353152,
+     32
+    ],
+    "undelivered": 8,
+    "slips": [
+     34.65,
+     6.72082964450319,
+     40
+    ],
+    "replans_slip": [
+     23.95,
+     4.020638415919935,
+     40
+    ],
+    "replans_rival": [
+     0.775,
+     0.3583888156611912,
+     40
+    ],
+    "game_moves": [
+     60.85,
+     20.92946350209873,
+     40
+    ],
+    "turns": [
+     150.625,
+     27.407819604779412,
+     40
+    ]
+   },
+   "tuned, 5x5 window": {
+    "n": 40,
+    "win": {
+     "count": 21,
+     "p": 0.525,
+     "lo": 0.3749736210669248,
+     "hi": 0.670645298873211
+    },
+    "draw": {
+     "count": 8,
+     "p": 0.2,
+     "lo": 0.10499989725437704,
+     "hi": 0.347573063463995
+    },
+    "loss": {
+     "count": 11,
+     "p": 0.275,
+     "lo": 0.16108016247667337,
+     "hi": 0.42834955806210573
+    },
+    "rho": [
+     1.2165916778969783,
+     0.1579647677643108,
+     38
+    ],
+    "undelivered": 2,
+    "slips": [
+     30.575,
+     5.556804168476613,
+     40
+    ],
+    "replans_slip": [
+     26.025,
+     3.9045092255116867,
+     40
+    ],
+    "replans_rival": [
+     0.925,
+     0.412164835548927,
+     40
+    ],
+    "game_moves": [
+     27.675,
+     11.128191322518157,
+     40
+    ],
+    "turns": [
+     106.8,
+     17.353691892160732,
+     40
+    ]
+   },
+   "tuned, 3x3 window": {
+    "n": 40,
+    "win": {
+     "count": 24,
+     "p": 0.6,
+     "lo": 0.44595893660346186,
+     "hi": 0.7365167431570808
+    },
+    "draw": {
+     "count": 3,
+     "p": 0.075,
+     "lo": 0.025836025774588198,
+     "hi": 0.19864233524310543
+    },
+    "loss": {
+     "count": 13,
+     "p": 0.325,
+     "lo": 0.200845022317827,
+     "hi": 0.47982253810122333
+    },
+    "rho": [
+     1.2780381897527981,
+     0.1878130979404499,
+     39
+    ],
+    "undelivered": 1,
+    "slips": [
+     29.175,
+     4.835559992326409,
+     40
+    ],
+    "replans_slip": [
+     27.35,
+     4.030801265596103,
+     40
+    ],
+    "replans_rival": [
+     1.35,
+     0.6126141765112975,
+     40
+    ],
+    "game_moves": [
+     13.375,
+     6.227907251488791,
+     40
+    ],
+    "turns": [
+     106.325,
+     17.58894196610216,
+     40
+    ]
+   },
+   "no game search (A* only, ignores rival)": {
+    "n": 40,
+    "win": {
+     "count": 27,
+     "p": 0.675,
+     "lo": 0.5201774618987768,
+     "hi": 0.799154977682173
+    },
+    "draw": {
+     "count": 7,
+     "p": 0.175,
+     "lo": 0.0874541374603592,
+     "hi": 0.31949990331787714
+    },
+    "loss": {
+     "count": 6,
+     "p": 0.15,
+     "lo": 0.07061187717320358,
+     "hi": 0.2907232436648971
+    },
+    "rho": [
+     1.2112485542396225,
+     0.1817545529962272,
+     40
+    ],
+    "undelivered": 0,
+    "slips": [
+     28.4,
+     5.172003330318511,
+     40
+    ],
+    "replans_slip": [
+     28.4,
+     5.172003330318511,
+     40
+    ],
+    "replans_rival": [
+     0.0,
+     0.0,
+     40
+    ],
+    "game_moves": [
+     0.0,
+     0.0,
+     40
+    ],
+    "turns": [
+     99.525,
+     15.460094627282123,
+     40
+    ]
+   }
+  },
+  "n_eval": 40,
+  "pruning": {
+   "n_positions": 60,
+   "1": {
+    "minimax": 3.816666666666667,
+    "ab_plain": 3.816666666666667,
+    "ab_ordered": 3.816666666666667,
+    "save_plain": 0.0,
+    "save_ordered": 0.0
+   },
+   "2": {
+    "minimax": 10.316666666666666,
+    "ab_plain": 9.116666666666667,
+    "ab_ordered": 7.983333333333333,
+    "save_plain": 11.631663974151852,
+    "save_ordered": 22.617124394184163
+   },
+   "3": {
+    "minimax": 28.783333333333335,
+    "ab_plain": 21.25,
+    "ab_ordered": 17.5,
+    "save_plain": 26.172553561088595,
+    "save_ordered": 39.20092646207296
+   },
+   "4": {
+    "minimax": 55.0,
+    "ab_plain": 36.18333333333333,
+    "ab_ordered": 28.083333333333332,
+    "save_plain": 34.21212121212122,
+    "save_ordered": 48.93939393939394
+   },
+   "5": {
+    "minimax": 129.46666666666667,
+    "ab_plain": 73.7,
+    "ab_ordered": 55.7,
+    "save_plain": 43.074150360453146,
+    "save_ordered": 56.9773429454171
+   }
+  },
+  "seconds": 305.4848437309265
+ },
+ "T4": {
+  "days": 30,
+  "res": {
+   "C0": {
+    "on_time": {
+     "mean": 0.8085106382978725,
+     "ci": 0.057138682699449404,
+     "n": 30
+    },
+    "route_cost": {
+     "mean": 13224.806483333332,
+     "ci": 2004.6213416320888,
+     "n": 30
+    },
+    "interceptions": {
+     "mean": 86.26666666666667,
+     "ci": 16.315322365020563,
+     "n": 30
+    },
+    "delivered": {
+     "mean": 0.9865248226950354,
+     "ci": 0.010323687853199079,
+     "n": 30
+    },
+    "replans": {
+     "mean": 339.73333333333335,
+     "ci": 40.26413944508613,
+     "n": 30
+    },
+    "mean_lateness": {
+     "mean": 0.46691651585027283,
+     "ci": 0.14824438158982745,
+     "n": 30
+    }
+   },
+   "C1": {
+    "on_time": {
+     "mean": 0.7659574468085106,
+     "ci": 0.060685477508122046,
+     "n": 30
+    },
+    "route_cost": {
+     "mean": 12390.404166666667,
+     "ci": 1798.0955529901287,
+     "n": 30
+    },
+    "interceptions": {
+     "mean": 86.83333333333333,
+     "ci": 14.80370447021179,
+     "n": 30
+    },
+    "delivered": {
+     "mean": 0.975886524822695,
+     "ci": 0.01691579525842193,
+     "n": 30
+    },
+    "replans": {
+     "mean": 341.4,
+     "ci": 51.729947394709924,
+     "n": 30
+    },
+    "mean_lateness": {
+     "mean": 0.5743853358986118,
+     "ci": 0.2378814227589059,
+     "n": 30
+    }
+   },
+   "C2": {
+    "on_time": {
+     "mean": 0.7801418439716312,
+     "ci": 0.04849874182688119,
+     "n": 30
+    },
+    "route_cost": {
+     "mean": 12893.569066666665,
+     "ci": 1454.3348461462876,
+     "n": 30
+    },
+    "interceptions": {
+     "mean": 92.56666666666666,
+     "ci": 13.652959608247992,
+     "n": 30
+    },
+    "delivered": {
+     "mean": 0.9893617021276596,
+     "ci": 0.008790200287907994,
+     "n": 30
+    },
+    "replans": {
+     "mean": 351.93333333333334,
+     "ci": 43.35704240887886,
+     "n": 30
+    },
+    "mean_lateness": {
+     "mean": 0.6135424419887745,
+     "ci": 0.19825209067586916,
+     "n": 30
+    }
+   }
+  },
+  "paired": {
+   "C1-C0|on_time": {
+    "mean": -0.042553191489361694,
+    "ci": 0.04198818515653317
+   },
+   "C1-C0|route_cost": {
+    "mean": -834.4023166666666,
+    "ci": 1765.3464236281848
+   },
+   "C1-C0|interceptions": {
+    "mean": 0.5666666666666667,
+    "ci": 16.834202728714047
+   },
+   "C2-C1|on_time": {
+    "mean": 0.014184397163120576,
+    "ci": 0.0616580251200885
+   },
+   "C2-C1|route_cost": {
+    "mean": 503.1648999999997,
+    "ci": 1731.8484181245967
+   },
+   "C2-C1|interceptions": {
+    "mean": 5.733333333333333,
+    "ci": 18.146349510996156
+   },
+   "C2-C0|on_time": {
+    "mean": -0.028368794326241127,
+    "ci": 0.05564628455354175
+   },
+   "C2-C0|route_cost": {
+    "mean": -331.23741666666655,
+    "ci": 1818.8464813302298
+   },
+   "C2-C0|interceptions": {
+    "mean": 6.3,
+    "ci": 18.839542625301117
+   }
+  },
+  "per_day": {
+   "C0": [
+    {
+     "day": 0.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 21633.331999999988,
+     "interceptions": 163.0,
+     "delivered": 1.0,
+     "replans": 406.0,
+     "mean_lateness": 0.9871000307719353
+    },
+    {
+     "day": 1.0,
+     "on_time": 0.9361702127659575,
+     "route_cost": 8646.850000000002,
+     "interceptions": 75.0,
+     "delivered": 1.0,
+     "replans": 228.0,
+     "mean_lateness": 0.2269650079127836
+    },
+    {
+     "day": 2.0,
+     "on_time": 0.7872340425531915,
+     "route_cost": 12072.238000000001,
+     "interceptions": 101.0,
+     "delivered": 1.0,
+     "replans": 482.0,
+     "mean_lateness": 0.6026302971689823
+    },
+    {
+     "day": 3.0,
+     "on_time": 0.6595744680851063,
+     "route_cost": 18405.857000000004,
+     "interceptions": 97.0,
+     "delivered": 0.9148936170212766,
+     "replans": 413.0,
+     "mean_lateness": 0.4569031808571974
+    },
+    {
+     "day": 4.0,
+     "on_time": 1.0,
+     "route_cost": 6704.3,
+     "interceptions": 41.0,
+     "delivered": 1.0,
+     "replans": 296.0,
+     "mean_lateness": 0.0
+    },
+    {
+     "day": 5.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 13992.249999999998,
+     "interceptions": 99.0,
+     "delivered": 1.0,
+     "replans": 274.0,
+     "mean_lateness": 0.7731448918586248
+    },
+    {
+     "day": 6.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 10707.85,
+     "interceptions": 98.0,
+     "delivered": 1.0,
+     "replans": 198.0,
+     "mean_lateness": 0.37906984572665564
+    },
+    {
+     "day": 7.0,
+     "on_time": 0.44680851063829785,
+     "route_cost": 21404.719499999996,
+     "interceptions": 93.0,
+     "delivered": 1.0,
+     "replans": 466.0,
+     "mean_lateness": 1.5934085194302794
+    },
+    {
+     "day": 8.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 9538.050000000001,
+     "interceptions": 53.0,
+     "delivered": 1.0,
+     "replans": 255.0,
+     "mean_lateness": 0.2384610735009671
+    },
+    {
+     "day": 9.0,
+     "on_time": 0.9148936170212766,
+     "route_cost": 11652.050000000001,
+     "interceptions": 94.0,
+     "delivered": 1.0,
+     "replans": 315.0,
+     "mean_lateness": 0.6042437796729382
+    },
+    {
+     "day": 10.0,
+     "on_time": 0.6595744680851063,
+     "route_cost": 11272.3,
+     "interceptions": 49.0,
+     "delivered": 1.0,
+     "replans": 322.0,
+     "mean_lateness": 0.8599118603833303
+    },
+    {
+     "day": 11.0,
+     "on_time": 0.9148936170212766,
+     "route_cost": 14886.525000000001,
+     "interceptions": 79.0,
+     "delivered": 1.0,
+     "replans": 377.0,
+     "mean_lateness": 0.7316335502022155
+    },
+    {
+     "day": 12.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 13740.525999999996,
+     "interceptions": 89.0,
+     "delivered": 1.0,
+     "replans": 433.0,
+     "mean_lateness": 0.5674761957095127
+    },
+    {
+     "day": 13.0,
+     "on_time": 0.9787234042553191,
+     "route_cost": 11924.6625,
+     "interceptions": 80.0,
+     "delivered": 1.0,
+     "replans": 285.0,
+     "mean_lateness": 0.05473228415684896
+    },
+    {
+     "day": 14.0,
+     "on_time": 0.6808510638297872,
+     "route_cost": 19941.643999999997,
+     "interceptions": 142.0,
+     "delivered": 0.9361702127659575,
+     "replans": 556.0,
+     "mean_lateness": 0.5890468802991374
+    },
+    {
+     "day": 15.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 9520.912500000002,
+     "interceptions": 68.0,
+     "delivered": 1.0,
+     "replans": 272.0,
+     "mean_lateness": 0.2080160893265345
+    },
+    {
+     "day": 16.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 8079.6500000000015,
+     "interceptions": 62.0,
+     "delivered": 1.0,
+     "replans": 216.0,
+     "mean_lateness": 0.26448478987163704
+    },
+    {
+     "day": 17.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 11645.700000000004,
+     "interceptions": 82.0,
+     "delivered": 1.0,
+     "replans": 387.0,
+     "mean_lateness": 0.11682125901178189
+    },
+    {
+     "day": 18.0,
+     "on_time": 0.851063829787234,
+     "route_cost": 17230.389999999996,
+     "interceptions": 82.0,
+     "delivered": 0.9787234042553191,
+     "replans": 414.0,
+     "mean_lateness": 0.4137268235716846
+    },
+    {
+     "day": 19.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 14691.75,
+     "interceptions": 63.0,
+     "delivered": 0.9148936170212766,
+     "replans": 234.0,
+     "mean_lateness": 0.07757543724774162
+    },
+    {
+     "day": 20.0,
+     "on_time": 0.9787234042553191,
+     "route_cost": 6779.8375,
+     "interceptions": 56.0,
+     "delivered": 1.0,
+     "replans": 218.0,
+     "mean_lateness": 0.15944258835941622
+    },
+    {
+     "day": 21.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 10363.900000000009,
+     "interceptions": 80.0,
+     "delivered": 1.0,
+     "replans": 247.0,
+     "mean_lateness": 0.3657134693159839
+    },
+    {
+     "day": 22.0,
+     "on_time": 0.5319148936170213,
+     "route_cost": 18890.22599999999,
+     "interceptions": 132.0,
+     "delivered": 0.9787234042553191,
+     "replans": 499.0,
+     "mean_lateness": 1.2278618397412853
+    },
+    {
+     "day": 23.0,
+     "on_time": 0.9574468085106383,
+     "route_cost": 6854.674,
+     "interceptions": 32.0,
+     "delivered": 1.0,
+     "replans": 282.0,
+     "mean_lateness": 0.10344751186917533
+    },
+    {
+     "day": 24.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 14131.903999999997,
+     "interceptions": 94.0,
+     "delivered": 1.0,
+     "replans": 305.0,
+     "mean_lateness": 0.03015687093370833
+    },
+    {
+     "day": 25.0,
+     "on_time": 1.0,
+     "route_cost": 5419.45,
+     "interceptions": 34.0,
+     "delivered": 1.0,
+     "replans": 187.0,
+     "mean_lateness": 0.0
+    },
+    {
+     "day": 26.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 16614.163999999993,
+     "interceptions": 82.0,
+     "delivered": 0.9148936170212766,
+     "replans": 431.0,
+     "mean_lateness": 0.8133670238324043
+    },
+    {
+     "day": 27.0,
+     "on_time": 0.6808510638297872,
+     "route_cost": 16471.262500000004,
+     "interceptions": 81.0,
+     "delivered": 0.9787234042553191,
+     "replans": 469.0,
+     "mean_lateness": 0.7803550574919151
+    },
+    {
+     "day": 28.0,
+     "on_time": 0.48936170212765956,
+     "route_cost": 27667.720000000005,
+     "interceptions": 253.0,
+     "delivered": 0.9787234042553191,
+     "replans": 509.0,
+     "mean_lateness": 0.7817993172835054
+    },
+    {
+     "day": 29.0,
+     "on_time": 1.0,
+     "route_cost": 5859.5,
+     "interceptions": 34.0,
+     "delivered": 1.0,
+     "replans": 216.0,
+     "mean_lateness": 0.0
+    }
+   ],
+   "C1": [
+    {
+     "day": 0.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 11950.207,
+     "interceptions": 74.0,
+     "delivered": 1.0,
+     "replans": 313.0,
+     "mean_lateness": 0.467616054158607
+    },
+    {
+     "day": 1.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 15885.7,
+     "interceptions": 129.0,
+     "delivered": 0.9787234042553191,
+     "replans": 314.0,
+     "mean_lateness": 1.0113973230326982
+    },
+    {
+     "day": 2.0,
+     "on_time": 0.851063829787234,
+     "route_cost": 13859.550000000001,
+     "interceptions": 85.0,
+     "delivered": 1.0,
+     "replans": 499.0,
+     "mean_lateness": 0.6408233690873922
+    },
+    {
+     "day": 3.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 13772.022,
+     "interceptions": 84.0,
+     "delivered": 1.0,
+     "replans": 465.0,
+     "mean_lateness": 0.3916641023386666
+    },
+    {
+     "day": 4.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 10121.700000000003,
+     "interceptions": 68.0,
+     "delivered": 1.0,
+     "replans": 263.0,
+     "mean_lateness": 0.1012132934763496
+    },
+    {
+     "day": 5.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 12254.0125,
+     "interceptions": 80.0,
+     "delivered": 0.8936170212765957,
+     "replans": 311.0,
+     "mean_lateness": 0.4744570297127118
+    },
+    {
+     "day": 6.0,
+     "on_time": 0.9148936170212766,
+     "route_cost": 6117.700000000001,
+     "interceptions": 42.0,
+     "delivered": 1.0,
+     "replans": 224.0,
+     "mean_lateness": 0.0829518484788891
+    },
+    {
+     "day": 7.0,
+     "on_time": 0.46808510638297873,
+     "route_cost": 26864.27749999999,
+     "interceptions": 182.0,
+     "delivered": 0.9148936170212766,
+     "replans": 728.0,
+     "mean_lateness": 2.7473050884105295
+    },
+    {
+     "day": 8.0,
+     "on_time": 0.5319148936170213,
+     "route_cost": 13602.537500000002,
+     "interceptions": 102.0,
+     "delivered": 1.0,
+     "replans": 298.0,
+     "mean_lateness": 0.7406574204325654
+    },
+    {
+     "day": 9.0,
+     "on_time": 0.9148936170212766,
+     "route_cost": 12542.287500000002,
+     "interceptions": 107.0,
+     "delivered": 1.0,
+     "replans": 243.0,
+     "mean_lateness": 0.22286629593810442
+    },
+    {
+     "day": 10.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 8662.325000000004,
+     "interceptions": 22.0,
+     "delivered": 1.0,
+     "replans": 372.0,
+     "mean_lateness": 0.5960831721470035
+    },
+    {
+     "day": 11.0,
+     "on_time": 0.9574468085106383,
+     "route_cost": 4884.1,
+     "interceptions": 24.0,
+     "delivered": 1.0,
+     "replans": 218.0,
+     "mean_lateness": 0.05961842799366974
+    },
+    {
+     "day": 12.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 9109.367999999997,
+     "interceptions": 59.0,
+     "delivered": 1.0,
+     "replans": 288.0,
+     "mean_lateness": 0.442252329875153
+    },
+    {
+     "day": 13.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 11539.7,
+     "interceptions": 96.0,
+     "delivered": 1.0,
+     "replans": 267.0,
+     "mean_lateness": 0.1588903420080886
+    },
+    {
+     "day": 14.0,
+     "on_time": 0.5957446808510638,
+     "route_cost": 16071.648999999992,
+     "interceptions": 114.0,
+     "delivered": 1.0,
+     "replans": 460.0,
+     "mean_lateness": 1.4777456394047994
+    },
+    {
+     "day": 15.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 7023.55,
+     "interceptions": 69.0,
+     "delivered": 1.0,
+     "replans": 216.0,
+     "mean_lateness": 0.18346667838930894
+    },
+    {
+     "day": 16.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 11842.850000000006,
+     "interceptions": 56.0,
+     "delivered": 0.9787234042553191,
+     "replans": 252.0,
+     "mean_lateness": 0.1911112109234638
+    },
+    {
+     "day": 17.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 9042.550000000001,
+     "interceptions": 72.0,
+     "delivered": 1.0,
+     "replans": 215.0,
+     "mean_lateness": 0.03571742570775452
+    },
+    {
+     "day": 18.0,
+     "on_time": 0.6382978723404256,
+     "route_cost": 16646.912000000004,
+     "interceptions": 96.0,
+     "delivered": 1.0,
+     "replans": 654.0,
+     "mean_lateness": 1.229599349393353
+    },
+    {
+     "day": 19.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 12925.350000000002,
+     "interceptions": 106.0,
+     "delivered": 0.8936170212765957,
+     "replans": 318.0,
+     "mean_lateness": 0.5046487603305783
+    },
+    {
+     "day": 20.0,
+     "on_time": 0.9148936170212766,
+     "route_cost": 5799.2875,
+     "interceptions": 32.0,
+     "delivered": 1.0,
+     "replans": 168.0,
+     "mean_lateness": 0.05297168981888524
+    },
+    {
+     "day": 21.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 10887.800000000001,
+     "interceptions": 104.0,
+     "delivered": 1.0,
+     "replans": 261.0,
+     "mean_lateness": 0.19798883418322485
+    },
+    {
+     "day": 22.0,
+     "on_time": 0.3829787234042553,
+     "route_cost": 18837.127999999997,
+     "interceptions": 139.0,
+     "delivered": 0.9148936170212766,
+     "replans": 507.0,
+     "mean_lateness": 2.0393556601960388
+    },
+    {
+     "day": 23.0,
+     "on_time": 0.6808510638297872,
+     "route_cost": 15353.247999999998,
+     "interceptions": 131.0,
+     "delivered": 0.9787234042553191,
+     "replans": 392.0,
+     "mean_lateness": 0.685351060007186
+    },
+    {
+     "day": 24.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 10475.669999999998,
+     "interceptions": 58.0,
+     "delivered": 1.0,
+     "replans": 304.0,
+     "mean_lateness": 0.08067131176367144
+    },
+    {
+     "day": 25.0,
+     "on_time": 0.9574468085106383,
+     "route_cost": 8902.95,
+     "interceptions": 84.0,
+     "delivered": 1.0,
+     "replans": 203.0,
+     "mean_lateness": 0.006974239493581816
+    },
+    {
+     "day": 26.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 19639.371999999996,
+     "interceptions": 123.0,
+     "delivered": 0.8723404255319149,
+     "replans": 480.0,
+     "mean_lateness": 0.4375211902842162
+    },
+    {
+     "day": 27.0,
+     "on_time": 0.5319148936170213,
+     "route_cost": 15953.237499999997,
+     "interceptions": 84.0,
+     "delivered": 0.851063829787234,
+     "replans": 460.0,
+     "mean_lateness": 1.1604506714876028
+    },
+    {
+     "day": 28.0,
+     "on_time": 0.5319148936170213,
+     "route_cost": 16174.234000000002,
+     "interceptions": 161.0,
+     "delivered": 1.0,
+     "replans": 391.0,
+     "mean_lateness": 0.8101902584842623
+    },
+    {
+     "day": 29.0,
+     "on_time": 1.0,
+     "route_cost": 4970.85,
+     "interceptions": 22.0,
+     "delivered": 1.0,
+     "replans": 158.0,
+     "mean_lateness": 0.0
+    }
+   ],
+   "C2": [
+    {
+     "day": 0.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 13713.398999999992,
+     "interceptions": 113.0,
+     "delivered": 1.0,
+     "replans": 394.0,
+     "mean_lateness": 0.5907612097766836
+    },
+    {
+     "day": 1.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 12476.850000000006,
+     "interceptions": 160.0,
+     "delivered": 1.0,
+     "replans": 216.0,
+     "mean_lateness": 0.29961974679092657
+    },
+    {
+     "day": 2.0,
+     "on_time": 0.7872340425531915,
+     "route_cost": 15908.584999999997,
+     "interceptions": 129.0,
+     "delivered": 1.0,
+     "replans": 491.0,
+     "mean_lateness": 0.9935066819061015
+    },
+    {
+     "day": 3.0,
+     "on_time": 0.8297872340425532,
+     "route_cost": 14362.138999999996,
+     "interceptions": 94.0,
+     "delivered": 1.0,
+     "replans": 456.0,
+     "mean_lateness": 0.33633027079303673
+    },
+    {
+     "day": 4.0,
+     "on_time": 0.7659574468085106,
+     "route_cost": 12362.349999999999,
+     "interceptions": 106.0,
+     "delivered": 1.0,
+     "replans": 344.0,
+     "mean_lateness": 0.2058862317566376
+    },
+    {
+     "day": 5.0,
+     "on_time": 0.723404255319149,
+     "route_cost": 16518.375,
+     "interceptions": 108.0,
+     "delivered": 0.9148936170212766,
+     "replans": 335.0,
+     "mean_lateness": 0.6745399288871802
+    },
+    {
+     "day": 6.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 14939.3,
+     "interceptions": 139.0,
+     "delivered": 1.0,
+     "replans": 346.0,
+     "mean_lateness": 0.5496550832223217
+    },
+    {
+     "day": 7.0,
+     "on_time": 0.6170212765957447,
+     "route_cost": 18484.929999999993,
+     "interceptions": 119.0,
+     "delivered": 1.0,
+     "replans": 581.0,
+     "mean_lateness": 1.1091991383857909
+    },
+    {
+     "day": 8.0,
+     "on_time": 0.6808510638297872,
+     "route_cost": 14073.112500000005,
+     "interceptions": 112.0,
+     "delivered": 1.0,
+     "replans": 371.0,
+     "mean_lateness": 1.725900079127837
+    },
+    {
+     "day": 9.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 8085.15,
+     "interceptions": 51.0,
+     "delivered": 1.0,
+     "replans": 216.0,
+     "mean_lateness": 0.22939818885176716
+    },
+    {
+     "day": 10.0,
+     "on_time": 0.6382978723404256,
+     "route_cost": 18928.037500000006,
+     "interceptions": 113.0,
+     "delivered": 1.0,
+     "replans": 497.0,
+     "mean_lateness": 1.523182807279761
+    },
+    {
+     "day": 11.0,
+     "on_time": 0.9361702127659575,
+     "route_cost": 8224.662500000002,
+     "interceptions": 30.0,
+     "delivered": 1.0,
+     "replans": 301.0,
+     "mean_lateness": 0.05523562510989976
+    },
+    {
+     "day": 12.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 14489.011999999995,
+     "interceptions": 90.0,
+     "delivered": 1.0,
+     "replans": 434.0,
+     "mean_lateness": 0.7213867153156304
+    },
+    {
+     "day": 13.0,
+     "on_time": 0.9574468085106383,
+     "route_cost": 10066.325000000004,
+     "interceptions": 87.0,
+     "delivered": 1.0,
+     "replans": 261.0,
+     "mean_lateness": 0.01597942676279249
+    },
+    {
+     "day": 14.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 11939.728,
+     "interceptions": 65.0,
+     "delivered": 0.9148936170212766,
+     "replans": 430.0,
+     "mean_lateness": 0.010650549657694184
+    },
+    {
+     "day": 15.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 9386.950000000003,
+     "interceptions": 62.0,
+     "delivered": 1.0,
+     "replans": 284.0,
+     "mean_lateness": 0.47068698347107496
+    },
+    {
+     "day": 16.0,
+     "on_time": 0.7021276595744681,
+     "route_cost": 16038.200000000003,
+     "interceptions": 148.0,
+     "delivered": 0.9787234042553191,
+     "replans": 370.0,
+     "mean_lateness": 0.9936489399928136
+    },
+    {
+     "day": 17.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 11816.750000000004,
+     "interceptions": 128.0,
+     "delivered": 1.0,
+     "replans": 236.0,
+     "mean_lateness": 0.05925795674344992
+    },
+    {
+     "day": 18.0,
+     "on_time": 0.9574468085106383,
+     "route_cost": 10431.643999999998,
+     "interceptions": 62.0,
+     "delivered": 1.0,
+     "replans": 415.0,
+     "mean_lateness": 0.15126762792333392
+    },
+    {
+     "day": 19.0,
+     "on_time": 0.8297872340425532,
+     "route_cost": 7962.800000000002,
+     "interceptions": 43.0,
+     "delivered": 0.9574468085106383,
+     "replans": 237.0,
+     "mean_lateness": 0.5991460055096421
+    },
+    {
+     "day": 20.0,
+     "on_time": 0.8085106382978723,
+     "route_cost": 7878.25,
+     "interceptions": 46.0,
+     "delivered": 1.0,
+     "replans": 176.0,
+     "mean_lateness": 0.27738702303499185
+    },
+    {
+     "day": 21.0,
+     "on_time": 0.8936170212765957,
+     "route_cost": 10342.300000000007,
+     "interceptions": 72.0,
+     "delivered": 1.0,
+     "replans": 211.0,
+     "mean_lateness": 0.06021628275013182
+    },
+    {
+     "day": 22.0,
+     "on_time": 0.7446808510638298,
+     "route_cost": 14267.649999999998,
+     "interceptions": 94.0,
+     "delivered": 1.0,
+     "replans": 400.0,
+     "mean_lateness": 1.0861913135220682
+    },
+    {
+     "day": 23.0,
+     "on_time": 0.8723404255319149,
+     "route_cost": 14049.791999999996,
+     "interceptions": 115.0,
+     "delivered": 1.0,
+     "replans": 365.0,
+     "mean_lateness": 0.5467920696324949
+    },
+    {
+     "day": 24.0,
+     "on_time": 0.48936170212765956,
+     "route_cost": 18291.003999999994,
+     "interceptions": 140.0,
+     "delivered": 1.0,
+     "replans": 373.0,
+     "mean_lateness": 1.4930642474063653
+    },
+    {
+     "day": 25.0,
+     "on_time": 1.0,
+     "route_cost": 3938.6,
+     "interceptions": 23.0,
+     "delivered": 1.0,
+     "replans": 132.0,
+     "mean_lateness": 0.0
+    },
+    {
+     "day": 26.0,
+     "on_time": 0.6595744680851063,
+     "route_cost": 14835.896499999993,
+     "interceptions": 90.0,
+     "delivered": 0.9787234042553191,
+     "replans": 419.0,
+     "mean_lateness": 1.288472399389148
+    },
+    {
+     "day": 27.0,
+     "on_time": 0.6595744680851063,
+     "route_cost": 14898.75,
+     "interceptions": 78.0,
+     "delivered": 0.9574468085106383,
+     "replans": 333.0,
+     "mean_lateness": 1.5268715564738289
+    },
+    {
+     "day": 28.0,
+     "on_time": 0.574468085106383,
+     "route_cost": 20228.230000000003,
+     "interceptions": 116.0,
+     "delivered": 0.9787234042553191,
+     "replans": 633.0,
+     "mean_lateness": 0.805774883219547
+    },
+    {
+     "day": 29.0,
+     "on_time": 0.9787234042553191,
+     "route_cost": 7868.299999999999,
+     "interceptions": 44.0,
+     "delivered": 1.0,
+     "replans": 301.0,
+     "mean_lateness": 0.006264286970283081
+    }
+   ]
+  },
+  "kappa": 2.2,
+  "slot_real": 484.00000000000006,
+  "breakdown_slots": 3,
+  "reschedule_stats": {
+   "n": 60,
+   "solved": 42,
+   "mean_seconds": 0.03994837868332108,
+   "relaxed_mean": 2.1
+  },
+  "demo_log": [
+   "   schedule: 47/47 parcels in 12 trips (backtracking+MRV+FC, tried 47, relaxed 0)",
+   "slot 4: disruption road_closure target 2",
+   "   schedule: 34/34 parcels in 6 trips (backtracking+MRV+FC, tried 34, relaxed 0)",
+   "slot 5: disruption vehicle_breakdown target 1",
+   "   schedule: 34/34 parcels in 6 trips (backtracking+MRV+FC, tried 34, relaxed 0)",
+   "slot 10: disruption rival_swarm target 2"
+  ]
+ },
+ "T4_dispatch": {
+  "scripted": {
+   "scripted, perfect (not an LLM)": {
+    "ok": 10,
+    "n": 10,
+    "failures": [
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     [
+      "invented_value"
+     ]
+    ]
+   },
+   "scripted with injected faults, validator ON (not an LLM)": {
+    "ok": 4,
+    "n": 10,
+    "failures": [
+     [
+      "wrong_tool",
+      "wrong_value"
+     ],
+     [],
+     [
+      "invented_value",
+      "wrong_tool"
+     ],
+     [
+      "invented_value"
+     ],
+     [],
+     [
+      "wrong_tool"
+     ],
+     [
+      "invented_value"
+     ],
+     [],
+     [
+      "format_error"
+     ],
+     [
+      "invented_value"
+     ]
+    ]
+   },
+   "scripted with injected faults, validator OFF (not an LLM)": {
+    "ok": 4,
+    "n": 10,
+    "failures": [
+     [
+      "wrong_tool",
+      "wrong_value"
+     ],
+     [],
+     [
+      "invented_value",
+      "wrong_tool"
+     ],
+     [
+      "invented_value"
+     ],
+     [],
+     [
+      "wrong_tool"
+     ],
+     [
+      "wrong_value"
+     ],
+     [],
+     [
+      "format_error"
+     ],
+     [
+      "invented_value"
+     ]
+    ]
+   }
+  },
+  "real_llm": {},
+  "requests": [
+   "How likely is a delivery to be delayed when it is raining and it is rush hour?",
+   "What is the risk of delay in clear weather if there are roadworks and the sensors are out?",
+   "Plan the cheapest route for parcels 1, 2 and 3 and tell me its cost.",
+   "Plan a risk-aware route for parcels 4 and 5 in slot 3 and give me the cost.",
+   "Plan the route for parcels 1 and 2, then simulate it with slip probability 0.2 and report the realised cost.",
+   "A road closure hits corridor 2 at slot 4. Reschedule and tell me how many parcels are rescheduled.",
+   "Vehicle 1 broke down at slot 5. Reschedule the day and tell me how many trips are planned.",
+   "Is a delivery more likely to be delayed on a rainy day than on a clear day? Give both probabilities.",
+   "Plan parcels 1, 2 and 3 in slot 8 without risk awareness and then with risk awareness, and give both costs.",
+   "Plan a route for parcel 100."
+  ],
+  "log_path": "outputs/logs/dispatcher_log.jsonl"
+ },
+ "seconds": 1150.6178510189056,
+ "T4_busy": {
+  "days": 10,
+  "n": 139,
+  "res": {
+   "C0": {
+    "on_time": {
+     "mean": 0.23309352517985613,
+     "ci": 0.09116955197036294,
+     "n": 10
+    },
+    "route_cost": {
+     "mean": 26685.2002,
+     "ci": 2781.581934030619,
+     "n": 10
+    },
+    "interceptions": {
+     "mean": 174.2,
+     "ci": 26.3374858359333,
+     "n": 10
+    },
+    "delivered": {
+     "mean": 0.7266187050359714,
+     "ci": 0.11607123712907447,
+     "n": 10
+    },
+    "mean_lateness": {
+     "mean": 2.8687315748835873,
+     "ci": 0.8231029556693066,
+     "n": 10
+    }
+   },
+   "C1": {
+    "on_time": {
+     "mean": 0.40503597122302154,
+     "ci": 0.13389681017441013,
+     "n": 10
+    },
+    "route_cost": {
+     "mean": 27359.600550000003,
+     "ci": 3376.5848570978087,
+     "n": 10
+    },
+    "interceptions": {
+     "mean": 204.7,
+     "ci": 32.580037415672194,
+     "n": 10
+    },
+    "delivered": {
+     "mean": 0.9050359712230216,
+     "ci": 0.049825883093415596,
+     "n": 10
+    },
+    "mean_lateness": {
+     "mean": 2.015516140810357,
+     "ci": 0.7583692412291676,
+     "n": 10
+    }
+   },
+   "C2": {
+    "on_time": {
+     "mean": 0.46043165467625896,
+     "ci": 0.08943581014630482,
+     "n": 10
+    },
+    "route_cost": {
+     "mean": 25625.4311,
+     "ci": 3042.8266794546435,
+     "n": 10
+    },
+    "interceptions": {
+     "mean": 166.4,
+     "ci": 21.695752752228014,
+     "n": 10
+    },
+    "delivered": {
+     "mean": 0.893525179856115,
+     "ci": 0.07717009849065448,
+     "n": 10
+    },
+    "mean_lateness": {
+     "mean": 1.6614505009346558,
+     "ci": 0.5127010555363396,
+     "n": 10
+    }
+   }
+  },
+  "paired": {
+   "C1-C0|on_time": {
+    "mean": 0.17194244604316547,
+    "ci": 0.09900736822751378
+   },
+   "C1-C0|route_cost": {
+    "mean": 674.4003499999988,
+    "ci": 3517.376357542857
+   },
+   "C1-C0|interceptions": {
+    "mean": 30.5,
+    "ci": 52.443516858074304
+   },
+   "C1-C0|delivered": {
+    "mean": 0.17841726618705037,
+    "ci": 0.10420207373188044
+   },
+   "C2-C1|on_time": {
+    "mean": 0.0553956834532374,
+    "ci": 0.13849918847806889
+   },
+   "C2-C1|route_cost": {
+    "mean": -1734.1694499999994,
+    "ci": 3823.433817471973
+   },
+   "C2-C1|interceptions": {
+    "mean": -38.3,
+    "ci": 46.28438419352121
+   },
+   "C2-C1|delivered": {
+    "mean": -0.01151079136690648,
+    "ci": 0.07657288069538083
+   },
+   "C2-C0|on_time": {
+    "mean": 0.2273381294964029,
+    "ci": 0.08184855332130256
+   },
+   "C2-C0|route_cost": {
+    "mean": -1059.7691000000007,
+    "ci": 3567.161358687301
+   },
+   "C2-C0|interceptions": {
+    "mean": -7.8,
+    "ci": 24.903828736538006
+   },
+   "C2-C0|delivered": {
+    "mean": 0.16690647482014387,
+    "ci": 0.11326873261053035
+   }
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# secrets
+.env
+!.env.example
+
+# local scratch / caches
+.tmp/
+.pipcache/
+venv/
+.venv/
+__pycache__/
+*.pyc

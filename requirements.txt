@@ -1,0 +1,13 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+streamlit>=1.40
+requests>=2.31
+pgmpy>=1.0
+# pgmpy is allowed ONLY for building the Bayesian network and for exact inference (handout rule).
+# The LLM dispatcher uses Google Gemini (cloud) through LangChain; the API key and model come from .env:
+langchain>=0.3
+langchain-core>=0.3
+langchain-google-genai>=2.0
+python-dotenv>=1.0
